@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../models/candidate.dart';
+import '../../../models/review.dart';
 import '../widgets/contract_signature_dialog.dart';
 import '../widgets/deposit_badge_widget.dart';
 import '../widgets/community_tag_chip.dart';
 import '../widgets/trust_badge_chip.dart';
+import '../widgets/review_carousel_widget.dart';
 
 class MatchResultScreen extends StatefulWidget {
   const MatchResultScreen({super.key});
@@ -216,6 +218,49 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                           TrustBadgeList(
                             badges: candidate.earnedBadges,
                             compact: false,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      const Divider(),
+                      const SizedBox(height: 20),
+                    ],
+
+                    // === 리뷰 섹션 ===
+                    if (candidate.reviews.isNotEmpty) ...[
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                '후보자 리뷰',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(width: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppColors.electricBlue.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  '${candidate.reviews.length}',
+                                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                        color: AppColors.electricBlue,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          ReviewCarouselWidget(
+                            reviews: candidate.reviews.take(5).toList(),
+                            reviewType: ReviewType.employerToSeeker,
                           ),
                         ],
                       ),

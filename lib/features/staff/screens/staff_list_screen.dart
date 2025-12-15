@@ -1,8 +1,28 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 
-class StaffListScreen extends StatelessWidget {
+class StaffListScreen extends StatefulWidget {
   const StaffListScreen({super.key});
+
+  @override
+  State<StaffListScreen> createState() => _StaffListScreenState();
+}
+
+class _StaffListScreenState extends State<StaffListScreen>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 2, vsync: this);
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -10,10 +30,31 @@ class StaffListScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('인력 관리'),
         automaticallyImplyLeading: false,
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: const [
+            Tab(text: '인력관리'),
+            Tab(text: '리뷰관리'),
+          ],
+        ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
+      body: TabBarView(
+        controller: _tabController,
         children: [
+          // 인력관리 탭
+          _buildStaffTab(),
+          // 리뷰관리 탭
+          _buildReviewTab(),
+        ],
+      ),
+    );
+  }
+
+  // 인력관리 탭 콘텐츠
+  Widget _buildStaffTab() {
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
           // 요약 카드
           Container(
             padding: const EdgeInsets.all(20),
@@ -108,6 +149,39 @@ class StaffListScreen extends StatelessWidget {
             isCompleted: true,
           ),
         ],
+      );
+  }
+
+  // 리뷰관리 탭 콘텐츠
+  Widget _buildReviewTab() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(40),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.rate_review_outlined,
+              size: 64,
+              color: AppColors.grey400,
+            ),
+            const SizedBox(height: 20),
+            Text(
+              '리뷰 관리 기능은 준비 중입니다',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: AppColors.grey600,
+                  ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              '곧 구직자 리뷰를 조회하고 작성할 수 있습니다',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.grey500,
+                  ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       ),
     );
   }

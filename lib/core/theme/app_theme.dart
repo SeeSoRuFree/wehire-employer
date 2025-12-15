@@ -14,9 +14,11 @@ class AppColors {
   // Neutral Colors
   static const Color lightGrey = Color(0xFFF5F5F5);
   static const Color white = Color(0xFFFFFFFF);
+  static const Color grey50 = Color(0xFFFAFAFA);   // 가장 밝은 회색 (배경)
   static const Color grey100 = Color(0xFFF5F5F5);  // 매우 밝은 회색 (배경)
   static const Color grey300 = Color(0xFFE0E0E0);  // 밝은 회색 (테두리)
   static const Color grey400 = Color(0xFF9E9E9E);
+  static const Color grey500 = Color(0xFF9E9E9E);  // 중간 회색 (아이콘, 보조 텍스트)
   static const Color grey600 = Color(0xFF757575);
   static const Color grey700 = Color(0xFF616161);  // 어두운 회색 (텍스트)
 

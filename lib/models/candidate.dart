@@ -1,5 +1,6 @@
 import 'deposit.dart';
 import 'trust_badge.dart';
+import 'review.dart';
 
 /// 후보자(프로) 정보 모델
 class Candidate {
@@ -19,6 +20,7 @@ class Candidate {
   final double? rating;
   final int? reviewCount;
   final String? introduction;
+  final List<Review> reviews;  // 리뷰 목록
 
   // === 신뢰도 확장 필드 ===
 
@@ -58,6 +60,7 @@ class Candidate {
     this.rating,
     this.reviewCount,
     this.introduction,
+    this.reviews = const [],
 
     // 신뢰도 확장 필드
     this.hasActiveDeposit = false,
@@ -179,9 +182,89 @@ class WorkExperience {
   });
 }
 
+/// Mock 리뷰 데이터 - 후보자(김민지)에 대한 리뷰
+final List<Review> _mockReviewsCand1 = [
+  Review(
+    id: 'rev_c1_1',
+    targetId: 'cand_1',
+    targetName: '김민지',
+    reviewerName: '이영희',
+    type: ReviewType.employerToSeeker,
+    ratings: const ReviewRating(
+      attendance: 5.0,
+      workCompletion: 4.5,
+      teamwork: 5.0,
+    ),
+    comment: '정말 성실하고 책임감 있는 위생사입니다. 환자들과의 소통도 원활하고 업무 처리가 정확해요.',
+    createdAt: DateTime(2024, 11, 15),
+    workPeriod: '3개월',
+  ),
+  Review(
+    id: 'rev_c1_2',
+    targetId: 'cand_1',
+    targetName: '김민지',
+    reviewerName: '박철수',
+    type: ReviewType.employerToSeeker,
+    ratings: const ReviewRating(
+      attendance: 4.5,
+      workCompletion: 5.0,
+      teamwork: 4.5,
+    ),
+    comment: '업무 숙련도가 높고 꼼꼼합니다. 동료들과도 잘 어울려요.',
+    createdAt: DateTime(2024, 10, 20),
+    workPeriod: '6개월',
+  ),
+  Review(
+    id: 'rev_c1_3',
+    targetId: 'cand_1',
+    targetName: '김민지',
+    reviewerName: '최민수',
+    type: ReviewType.employerToSeeker,
+    ratings: const ReviewRating(
+      attendance: 3.0,
+      workCompletion: 3.5,
+      teamwork: 3.0,
+    ),
+    comment: '업무는 잘 하는데 가끔 지각하는 경우가 있었습니다.',
+    createdAt: DateTime(2024, 9, 5),
+    workPeriod: '2개월',
+    isBlurred: true,  // 민감 리뷰
+  ),
+  Review(
+    id: 'rev_c1_4',
+    targetId: 'cand_1',
+    targetName: '김민지',
+    reviewerName: '정수아',
+    type: ReviewType.employerToSeeker,
+    ratings: const ReviewRating(
+      attendance: 5.0,
+      workCompletion: 5.0,
+      teamwork: 5.0,
+    ),
+    comment: '완벽한 근무 태도입니다. 다시 함께 일하고 싶어요!',
+    createdAt: DateTime(2024, 8, 10),
+    workPeriod: '4개월',
+  ),
+  Review(
+    id: 'rev_c1_5',
+    targetId: 'cand_1',
+    targetName: '김민지',
+    reviewerName: '강현우',
+    type: ReviewType.employerToSeeker,
+    ratings: const ReviewRating(
+      attendance: 4.5,
+      workCompletion: 4.0,
+      teamwork: 5.0,
+    ),
+    comment: '친절하고 환자 응대가 좋습니다. 팀워크도 훌륭해요.',
+    createdAt: DateTime(2024, 7, 25),
+    workPeriod: '5개월',
+  ),
+];
+
 /// Mock 후보자 데이터
 final List<Candidate> mockCandidates = [
-  const Candidate(
+  Candidate(
     id: 'cand_1',
     name: '김민지',
     nameInitial: '김',
@@ -218,6 +301,7 @@ final List<Candidate> mockCandidates = [
     averageResponseMinutes: 25,
     isCareerVerified: false,
     specialty: '치과위생사',
+    reviews: _mockReviewsCand1,
   ),
   const Candidate(
     id: 'cand_2',
