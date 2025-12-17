@@ -105,20 +105,13 @@ class _PaymentScreenState extends State<PaymentScreen> {
                           ),
                     ),
                     const SizedBox(height: 12),
-                    _buildPaymentRow(context, '기본 급여', '2,800,000원'),
+                    _buildPaymentRow(context, '월 급여', '2,800,000원', isBold: true),
                     const SizedBox(height: 8),
-                    _buildPaymentRow(
-                      context,
-                      '플랫폼 수수료 (20%)',
-                      '560,000원',
-                      valueColor: AppColors.error,
-                    ),
-                    const Divider(height: 24),
-                    _buildPaymentRow(
-                      context,
-                      '월 지급액',
-                      '3,360,000원',
-                      isBold: true,
+                    Text(
+                      '* 플랫폼 수수료는 근속보장금에서 차감됩니다 (20%)',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AppColors.grey600,
+                      ),
                     ),
                     const SizedBox(height: 24),
                     Text(
@@ -172,8 +165,8 @@ class _PaymentScreenState extends State<PaymentScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    '• 월 급여의 20%가 플랫폼 이용 수수료로 부과됩니다\n'
-                    '• 수수료는 매월 급여 지급 시 함께 결제됩니다\n'
+                    '• 매월 급여 280만원이 자동 결제됩니다\n'
+                    '• 플랫폼 수수료는 근속보장금(50만원)의 20% = 10만원이 별도 부과됩니다\n'
                     '• 수수료에는 매칭, 계약 관리, 보상금 운영이 포함됩니다',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           height: 1.8,

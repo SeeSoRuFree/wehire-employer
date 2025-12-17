@@ -19,6 +19,20 @@ class MatchResultScreen extends StatefulWidget {
 class _MatchResultScreenState extends State<MatchResultScreen> {
   // 매칭된 후보자 (mockCandidates 첫 번째 후보자 사용)
   late final Candidate candidate = mockCandidates[0];
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // 3초 후 로딩 완료
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    });
+  }
 
   void _showSignatureDialog() {
     showDialog(
@@ -45,10 +59,13 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
           onPressed: () => context.pop(),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
+      body: Stack(
+        children: [
+          // 매칭 결과 콘텐츠
+          SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
             // 성공 메시지
             Container(
               padding: const EdgeInsets.all(24),
@@ -329,7 +346,7 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
                     if (candidate.wantsTenureBonus)
                       _buildCostRow(context, '근속보장금 (3개월)', '500,000원'),
                     if (candidate.wantsTenureBonus) const SizedBox(height: 12),
-                    _buildCostRow(context, '플랫폼 수수료', '50,000원'),
+                    _buildCostRow(context, '플랫폼 수수료', _getPlatformFeeDisplay()),
                     const Divider(height: 32),
                     _buildCostRow(
                       context,
@@ -424,12 +441,87 @@ class _MatchResultScreenState extends State<MatchResultScreen> {
           ],
         ),
       ),
-    );
+
+      // 로딩 오버레이
+      if (_isLoading)
+        Container(
+          color: Colors.black.withOpacity(0.7),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // 그라디언트 서치 아이콘
+                Container(
+                  width: 100,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    gradient: AppColors.primaryGradient,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.electricBlue.withOpacity(0.3),
+                        blurRadius: 20,
+                        spreadRadius: 5,
+                      ),
+                    ],
+                  ),
+                  child: const Icon(
+                    Icons.search,
+                    size: 50,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                // 로딩 인디케이터
+                SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 3,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      AppColors.electricBlue,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                // 로딩 메시지
+                Text(
+                  '조건에 맞는 후보자를\n찾고 있습니다',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '잠시만 기다려 주세요...',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Colors.white.withOpacity(0.9),
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ),
+    ],
+  ),
+);
+  }
+
+  String _getPlatformFeeDisplay() {
+    const tenureBonus = 500000;
+    final platformFee = candidate.wantsTenureBonus
+        ? (tenureBonus * 0.2).round()  // 근속보장금의 20%
+        : 0;  // 근속보장 상품 미선택 시 플랫폼 수수료 없음
+    return '${(platformFee / 10000).toStringAsFixed(0)}만원';
   }
 
   String _calculateTotalCost() {
     const tenureBonus = 500000;  // 근속보장금
-    const platformFee = 50000;   // 플랫폼 수수료
+    final platformFee = candidate.wantsTenureBonus
+        ? (tenureBonus * 0.2).round()  // 근속보장금의 20%
+        : 0;  // 근속보장 상품 미선택 시 플랫폼 수수료 없음
 
     final total = (candidate.wantsTenureBonus ? tenureBonus : 0) + platformFee;
     return '${(total / 10000).toStringAsFixed(0)}만원';

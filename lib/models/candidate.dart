@@ -264,7 +264,7 @@ final List<Review> _mockReviewsCand1 = [
 
 /// Mock 후보자 데이터
 final List<Candidate> mockCandidates = [
-  Candidate(
+  const Candidate(
     id: 'cand_1',
     name: '김민지',
     nameInitial: '김',
@@ -301,7 +301,7 @@ final List<Candidate> mockCandidates = [
     averageResponseMinutes: 25,
     isCareerVerified: false,
     specialty: '치과위생사',
-    reviews: _mockReviewsCand1,
+    reviews: [],
   ),
   const Candidate(
     id: 'cand_2',

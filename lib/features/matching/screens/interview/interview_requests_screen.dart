@@ -64,9 +64,9 @@ class _InterviewRequestsScreenState extends State<InterviewRequestsScreen>
           unselectedLabelColor: AppColors.grey600,
           indicatorColor: AppColors.deepPurple,
           tabs: [
-            Tab(text: '진행중 (${_activeRequests.length})'),
-            Tab(text: '합격 (${_passedRequests.length})'),
-            Tab(text: '완료 (${_completedRequests.length})'),
+            Tab(text: '인터뷰 진행 중 (${_activeRequests.length})'),
+            Tab(text: '인터뷰 완료 (${_completedRequests.length})'),
+            Tab(text: '최종합격 (${_passedRequests.length})'),
           ],
         ),
       ),
@@ -80,8 +80,8 @@ class _InterviewRequestsScreenState extends State<InterviewRequestsScreen>
               controller: _tabController,
               children: [
                 _buildRequestList(_activeRequests),
-                _buildRequestList(_passedRequests),
                 _buildRequestList(_completedRequests),
+                _buildRequestList(_passedRequests),
               ],
             ),
       floatingActionButton: FloatingActionButton.extended(

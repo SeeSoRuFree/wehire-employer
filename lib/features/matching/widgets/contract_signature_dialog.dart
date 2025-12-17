@@ -188,9 +188,9 @@ class _ContractSignatureDialogState extends State<ContractSignatureDialog> {
                           const SizedBox(height: 12),
                           _buildCostRow(context, '근속보장금', '500,000원'),
                           const SizedBox(height: 4),
-                          _buildCostRow(context, '플랫폼 수수료', '50,000원'),
+                          _buildCostRow(context, '플랫폼 수수료', '100,000원'),
                           const Divider(height: 16),
-                          _buildCostRow(context, '총 예치금액', '550,000원', isTotal: true),
+                          _buildCostRow(context, '총 예치금액', '600,000원', isTotal: true),
                         ],
                       ),
                     ),
@@ -214,16 +214,8 @@ class _ContractSignatureDialogState extends State<ContractSignatureDialog> {
                     const SizedBox(height: 12),
 
                     // 서명 패드
-                    Container(
+                    SizedBox(
                       height: 150,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: _hasSignature ? AppColors.electricBlue : AppColors.grey400,
-                          width: _hasSignature ? 2 : 1,
-                        ),
-                      ),
                       child: Stack(
                         children: [
                           // 서명 패드 배경
@@ -249,28 +241,42 @@ class _ContractSignatureDialogState extends State<ContractSignatureDialog> {
                             ),
 
                           // 서명 캔버스
-                          GestureDetector(
-                            onPanStart: (details) {
-                              setState(() {
-                                _signaturePoints.add(details.localPosition);
-                                _hasSignature = true;
-                              });
-                            },
-                            onPanUpdate: (details) {
-                              setState(() {
-                                _signaturePoints.add(details.localPosition);
-                              });
-                            },
-                            onPanEnd: (details) {
-                              setState(() {
-                                _signaturePoints.add(null);
-                              });
-                            },
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(11),
-                              child: CustomPaint(
-                                painter: SignaturePainter(_signaturePoints),
-                                size: Size.infinite,
+                          MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            child: Listener(
+                              behavior: HitTestBehavior.opaque,
+                              onPointerDown: (details) {
+                                setState(() {
+                                  _signaturePoints.add(details.localPosition);
+                                  _hasSignature = true;
+                                });
+                              },
+                              onPointerMove: (details) {
+                                setState(() {
+                                  _signaturePoints.add(details.localPosition);
+                                });
+                              },
+                              onPointerUp: (details) {
+                                setState(() {
+                                  _signaturePoints.add(null);
+                                });
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(11),
+                                  border: Border.all(
+                                    color: _hasSignature ? AppColors.electricBlue : AppColors.grey400,
+                                    width: _hasSignature ? 2 : 1,
+                                  ),
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(10),
+                                  child: CustomPaint(
+                                    painter: SignaturePainter(_signaturePoints),
+                                    size: Size.infinite,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -466,6 +472,7 @@ class SignaturePainter extends CustomPainter {
     final paint = Paint()
       ..color = AppColors.charcoalGrey
       ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
       ..strokeWidth = 3.0;
 
     for (int i = 0; i < points.length - 1; i++) {
@@ -477,6 +484,6 @@ class SignaturePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(SignaturePainter oldDelegate) {
-    return oldDelegate.points != points;
+    return true;  // 항상 다시 그림 - 서명은 실시간으로 보여야 함
   }
 }

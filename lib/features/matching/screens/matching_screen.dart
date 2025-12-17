@@ -78,7 +78,7 @@ class _MatchingScreenState extends State<MatchingScreen> {
       // 실패 시나리오: 매칭 결과 없음
       _showNoMatchDialog();
     } else {
-      // 성공 시나리오: 매칭 결과 화면으로 이동
+      // 성공 시나리오: 바로 매칭 결과 화면으로 이동
       context.push('/match-result');
     }
   }
